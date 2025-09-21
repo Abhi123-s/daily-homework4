@@ -1,0 +1,39 @@
+<div class="home-container">
+    <h1>Welcome to EventCo Authentication System</h1>
+    
+    <% if (typeof user !== 'undefined' && user) { %>
+        <div class="welcome-message">
+            <p>Hello, <strong><%= user.email %></strong>! You are successfully logged in.</p>
+            <div class="action-buttons">
+                <a href="/secret" class="btn btn-primary">Go to Secret Page</a>
+                <a href="/auth/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    <% } else { %>
+        <div class="guest-message">
+            <p>Please log in or create an account to access the exclusive EventCo features.</p>
+            <div class="action-buttons">
+                <a href="/auth/login" class="btn btn-primary">Login</a>
+                <a href="/auth/signup" class="btn btn-secondary">Sign Up</a>
+            </div>
+        </div>
+    <% } %>
+
+    <div class="features">
+        <h2>Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Secure Authentication</h3>
+                <p>Your credentials are protected with industry-standard encryption.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Exclusive Content</h3>
+                <p>Access special features available only to EventCo employees.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Easy to Use</h3>
+                <p>Simple and intuitive interface for all your authentication needs.</p>
+            </div>
+        </div>
+    </div>
+</div>

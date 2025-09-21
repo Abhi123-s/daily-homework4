@@ -1,0 +1,18 @@
+<div class="nav-container">
+    <a href="/" class="nav-brand">EventCo</a>
+    <div class="nav-menu">
+        <% if (mongoose && mongoose.connection && mongoose.connection.readyState === 1) { %>
+            <span class="db-status connected" title="Database connected">●</span>
+        <% } else { %>
+            <span class="db-status disconnected" title="Database disconnected">●</span>
+        <% } %>
+        <% if (typeof user !== 'undefined' && user) { %>
+            <span class="nav-user">Welcome, <%= user.email %></span>
+            <a href="/secret" class="nav-link">Secret Page</a>
+            <a href="/auth/logout" class="nav-link">Logout</a>
+        <% } else { %>
+            <a href="/auth/login" class="nav-link">Login</a>
+            <a href="/auth/signup" class="nav-link">Sign Up</a>
+        <% } %>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="auth-container">
+    <h2>Login to Your Account</h2>
+    
+    <% if (error) { %>
+        <div class="alert error">
+            <%= error %>
+        </div>
+    <% } %>
+
+    <form class="auth-form" method="POST" action="/auth/login">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                value="<%= formData.email || '' %>" 
+                required 
+            />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                required 
+            />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+
+    <p class="auth-link">
+        Don't have an account? <a href="/auth/signup">Sign up here</a>
+    </p>
+</div>
